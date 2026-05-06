@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Document</title>
+</head>
+<style>
+.topbar{
+   height: 20px;
+   
+    background-color: #1f272b;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 50px;
+    font-size: 15px;
+}
+.topbar span{
+    color: #f5a425;
+}
+.social i{
+    margin-right: 15px;
+}
+.body,ul,li{
+    margin: 0; 
+    padding: 0;
+    list-style: none;
+    
+}
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: black;
+    padding: 10px 20px;
+    color:white;
+    
+} 
+
+
+.logo
+{
+    font-size: 1.5em;
+    font-weight: bold;
+}
+.nav-links{
+    display: flex;
+    gap: 20px;
+   
+}
+.nav-links li a{
+    text-decoration: none;
+    color: white;
+
+}
+.nav-links li a:hover{
+    color: silver;
+}
+.button{
+    display: none;
+background-color: none;
+border: none;
+
+cursor: pointer;}
+@media(max-width:768px){
+    .button{
+        display: block;
+        background-color: none;
+
+    }
+.nav-links{
+    flex-direction: column;
+    display: none;
+    background-color:black;
+    position: absolute;
+    border-radius: 10px;
+    right: 0;
+    top: 90px;
+    width: 200px;
+    align-items: center;
+
+
+}
+.nav-links.active{
+        display: flex;
+    }
+.para{
+    display: none;
+}
+.topbar {
+display: flex;
+justify-content: center;
+}
+}
+.image-box{
+    min-height: 100vh;
+    background-image: url(backimg.jpg);
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    padding-left: 8%;
+    color: white;
+}
+
+.image-content{
+    max-width: 600px;
+}
+
+.hadding-onee{
+    text-transform: uppercase;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: bold;
+}
+
+.hadding-twoo{
+    text-transform: uppercase;
+    font-weight: 800;
+    font-size: 40px;
+}
+
+.hadding-therree{
+    font-size: 18px;
+    font-weight: 100;
+    margin: 15px 0;
+}
+
+.hadding-therree span{
+    color: rgb(43, 140, 175);
+}
+
+.button-02{
+    padding: 15px 30px;
+    background-color: rgb(165, 44, 44);
+    border-radius: 50px;
+    border: none;
+    font-size: 18px;
+    color: white;
+}
+
+/* Mobile Responsive */
+@media (max-width:768px){
+
+    .image-box{
+        padding: 20px;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .image-content{
+        max-width: 100%;
+    }
+
+    .hadding-twoo{
+        font-size: 28px;
+    }
+
+    .hadding-therree{
+        font-size: 14px;
+    }
+}
+ 
+   
+
+
+
+
+
+
+
+</style>
+<body>
+    <div class="topbar">
+        <p class="para">This is an educational <Span>HTML CSS</Span>
+            template bt TemplateMo website.
+        </p>
+        <div class="social">
+          
+             <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-behance"></i>
+        <i class="fab fa-linkedin-in"></i>
+        </div>
+
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">EDU MEETING</div>
+        
+     <button id="button" class="button"><i class="fas fa-bars"></i></button>
+     <ul class="nav-links" id="nav-links">
+        <li><a href="">Home</a></li>
+          <li><a href="">Meetings</a></li>
+            <li><a href="">Apply Now</a></li>
+              <li><a href="">Pages</a></li>
+                <li><a href="">Courses</a></li>
+                 <li><a href="">Contact us</a></li>
+     </ul>
+    </nav>
+    </div>
+    <!-- <div class="section">
+        <h2>HELLO STUDENTS</h2> 
+        <H1>WELCOME TO EDUCATION</H1> 
+        <P>This is an edu meeting HTML CSS template provided by <span> TemplateMo website.</span> This <br>
+             is a Bootstrap v5.1.3 layout. The video background is taken from Pexels website, a <br>
+              group of young people by <span>Pressmaster.</span> </P>
+         <button>JOIN US NOW</button>
+    
+    </div> -->
+
+<div class="image-box">
+        <div class="image-content">
+            <h4 class="hadding-onee">Hello Students</h4>
+            <h1 class="hadding-twoo">Welcome to Education</h1>
+            <h2 class="hadding-therree">
+                This is an edu meeting HTML CSS template provided by <span>TemplateMo website.</span> This is a Bootstrap v5.1.3
+                layout. The video background is <span>taken from Pexels website, a group of young people by Pressmaster</span>.  
+            </h2>
+            <button class="button-02">Just Yours Now!</button>
+        </div>
+    </div>
+
+
+    
+</body>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const button = document.getElementById('button');
+    const navLinks = document.getElementById('nav-links');
+
+    button.addEventListener('click', () => {
+        navLinks.classList.toggle ('active');
+    });
+});
+</script>
+</html>

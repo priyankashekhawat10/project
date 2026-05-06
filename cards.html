@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+.topbar {
+        height: 20px;
+
+        background-color: #1f272b;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 50px;
+        font-size: 15px;
+    }
+
+    .topbar span {
+        color: #f5a425;
+    }
+
+    .social i {
+        margin-right: 15px;
+    }
+
+    .body,
+    ul,
+    li {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+    }
+
+    .section {
+        /* height: 700px;
+        width: 100%;
+        background-image: url(backimg.jpg);
+        background-position: center;
+        background-size: cover;
+        object-fit: cover;
+        position: relative;
+ */
+  position: relative;
+  height: 700px;
+  width: 100%;
+  overflow: hidden;
+    }
+    .bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: -2;
+}
+
+
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: rgba(250, 250, 250, 0.15);
+
+        padding: 4px 20px;
+        color: white;
+        height: 50px;
+        border: 8px solid transparent;
+        opacity: 0.8;
+    }
+
+
+    .logo {
+        font-size: 36px;
+        font-weight: bold;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 20px;
+
+    }
+
+    .nav-links li a {
+        text-decoration: none;
+        color: white;
+
+    }
+
+    .nav-links li a:hover {
+        color: silver;
+    }
+
+    .button {
+        display: none;
+        background-color: none;
+        border: none;
+
+        cursor: pointer;
+    }
+    .button1{
+      height: 40px;
+        width: 170px;
+        border-radius: 20px;
+        border: none;
+        color: white;
+        background-color: #9e1e2b;
+        margin-top: 40px;
+        font-size: 10px;
+    }
+    
+
+    @media(max-width:810px) {
+        .button {
+            display: block;
+            background-color: none;
+
+        }
+
+        .nav-links {
+            flex-direction: column;
+            display: none;
+            background-color: black;
+            position: absolute;
+            border-radius: 10px;
+            right: 0;
+            top: 90px;
+            width: 200px;
+            align-items: center;
+
+
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        .para {
+            display: none;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: center;
+        }
+    }
+
+    .section-area {
+
+        height: 290px;
+        width: 600px;
+        margin-left: 200px;
+        margin-top: 180px;
+        color: white;
+        font-size: bold;
+
+    }
+
+    .section-area h5 {
+        font-size: 25px;
+    }
+
+    .section-area h1 {
+        font-size: 35px;
+
+    }
+
+    .section-area p {
+        font-size: 15px;
+    }
+
+    .section-area span {
+        color: #0d6efd;
+    }
+
+   .button1{
+      height: 40px;
+        width: 170px;
+        border-radius: 20px;
+        border: none;
+        color: white;
+        background-color: #9e1e2b;
+        margin-top: 40px;
+        font-size: 10px;
+    }
+    
+    @media(max-width:794px) {
+
+        .section-area {
+
+            height: 270px;
+            width: 500px;
+            margin-left: 100px;
+            margin-top: 250px;
+            color: white;
+            font-size: bold;
+
+        }
+
+        .section-area h5 {
+            font-size: 20;
+        }
+
+        .section-area h1 {
+            font-size: 30px;
+
+        }
+
+        .section-area p {
+            font-size: 15px;
+        }
+
+        .section-area span {
+            color: #0d6efd;
+        }
+
+        .button1 {
+            height: 40px;
+            width: 110px;
+            border-radius: 20px;
+            border: none;
+            color: white;
+            background-color: #9e1e2b;
+            margin-top: 40px;
+            font-size: 10px;
+        }
+    }
+
+    @media(max-width:669px) {
+
+        .section-area {
+            background-color: none;
+            height: 320px;
+            width: 420px;
+            margin-left: 80px;
+            margin-top: 180px;
+            color: white;
+            font-size: bold;
+
+
+        }
+
+        .section-area h5 {
+            font-size: 10;
+        }
+
+        .section-area h1 {
+            font-size: 30px;
+
+        }
+
+        .section-area p {
+            font-size: 15px;
+        }
+
+        .section-area span {
+            color: #0d6efd;
+        }
+
+        .button1 {
+            height: 40px;
+            width: 110px;
+            border-radius: 20px;
+            border: none;
+            color: white;
+            background-color: #9e1e2b;
+            margin-top: 20px;
+            font-size: 10px;
+        }
+    }
+
+    @media(max-width:600px) {
+
+        .section-area {
+
+            height: 320px;
+            width: 430px;
+            margin-left: 10px;
+            margin-top: 180px;
+            color: white;
+            font-size: bold;
+
+
+        }
+
+        .section-area h5 {
+            font-size: 10;
+        }
+
+        .section-area h1 {
+            font-size: 30px;
+
+        }
+
+        .section-area p {
+            font-size: 15px;
+        }
+
+        .section-area span {
+            color: #0d6efd;
+        }
+
+        .button1 {
+            height: 40px;
+            width: 110px;
+            border-radius: 20px;
+            border: none;
+            color: white;
+            background-color: #9e1e2b;
+            margin-top: 20px;
+            font-size: 10px;
+        }
+    }
+
+    @media(max-width:463px) {
+
+        .section-area {
+
+            height: 330px;
+            width: 410px;
+            margin-left: 10px;
+            margin-top: 180px;
+            color: white;
+            font-size: bold;
+
+
+        }
+
+        .section-area h5 {
+            font-size: 10;
+        }
+
+        .section-area h1 {
+            font-size: 30px;
+
+        }
+
+        .section-area p {
+            font-size: 15px;
+        }
+
+        .section-area span {
+            color: #0d6efd;
+        }
+
+        .button1 {
+            height: 40px;
+            width: 110px;
+            border-radius: 20px;
+            border: none;
+            color: white;
+            background-color: #9e1e2b;
+            margin-top: 20px;
+            font-size: 10px;
+        }
+    }
+
+    @media(max-width:441px) {
+
+        .section-area {
+
+            height: 430px;
+            width: 320px;
+
+            margin-top: 230px;
+            color: white;
+
+
+        }
+
+        .section-area h5 {
+            font-size: 10;
+        }
+
+        .section-area h1 {
+            font-size: 30px;
+
+        }
+
+        .section-area p {
+            font-size: 15px;
+        }
+
+        .section-area span {
+            color: #0d6efd;
+        }
+
+        .button1 {
+            height: 40px;
+            width: 110px;
+            border-radius: 20px;
+            border: none;
+            color: white;
+            background-color: #9e1e2b;
+            margin-top: 20px;
+            font-size: 10px;
+        }
+    }
+     .slider-section{
+      width: 100%;
+      max-width: 1300px;
+      margin: 80px 90px;
+      padding: 20px;
+      position: absolute;
+      display: flex;
+      align-items: center;
+      top: 500px;
+
+     }
+     .slider-container{
+      overflow: hidden;
+      width: 100%;
+
+     }
+     .slider{
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(100% / 3 -20px);
+      gap: 20px;
+      transition:transform 0.5s ease;
+     }
+     .card{
+    background: linear-gradient(135deg, #ff2d2d,#cc0000);
+    border-radius: 16px;
+    height: 300px;
+    width: 420px; 
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+     }
+     .icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 2px solid gold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: gold;
+    font-size: 28px;
+}
+
+/* nav buttons */
+.nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border: none;
+    font-size: 24px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.prev { left: 0; }
+.next { right: 0; }
+
+@media (max-width: 1460px){
+   .slider-section{
+      width: 100%;
+      max-width: 1300px;
+      margin: 80px 90px;
+      padding: 20px;
+      position: absolute;
+      display: flex;
+      align-items: center;
+      top: 500px;
+
+     }
+     .slider-container{
+      overflow: hidden;
+      width: 100%;
+
+     }
+     .slider{
+      display: grid;
+      grid-template-columns: 300px 300px 300px;
+      grid-template-rows: 300px;
+      /* grid-auto-flow: column;
+      grid-auto-columns: calc(100% / 3 -20px); */
+      gap: 20px;
+      transition:transform 0.5s ease;
+     }
+     .card{
+    background: linear-gradient(135deg, #ff2d2d,#cc0000);
+    border-radius: 16px;
+    height: 300px;
+    width: 420px; 
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+     }
+     .icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 2px solid gold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: gold;
+    font-size: 28px;
+}
+
+/* nav buttons */
+.nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border: none;
+    font-size: 24px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.prev { left: 0; }
+.next { right: 0; }
+
+
+}
+
+/* tablet → 2 card */
+@media (max-width: 900px) {
+    .slider {
+        grid-auto-columns: calc(100% / 2 - 15px);
+    }
+}
+
+/* mobile → 1 card */
+@media (max-width: 500px) {
+    .slider {
+        grid-auto-columns: 100%;
+    }
+}
+
+
+
+    /* Responsive */
+
+    @media(max-width: 1024px) {
+        .card {
+            min-width: 300px;
+        }
+    }
+
+    @media(max-width: 768px) {
+        .card {
+            min-width: 260px;
+        }
+    }
+
+
+</style>
+<body>
+    <body>
+    <div class="topbar">
+        <p class="para">This is an educational <Span>HTML CSS</Span>
+            template bt TemplateMo website.
+        </p>
+        <div class="social">
+
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-behance"></i>
+            <i class="fab fa-linkedin-in"></i>
+        </div>
+
+    </div>
+    <div class="section">
+      <video class="bg-video" autoplay muted loop playsinline>
+    <source src="course-video.mp4" type="video/mp4">
+  </video>
+
+  <!-- Overlay -->
+  <div class="video-overlay"></div>
+
+        <nav class="navbar">
+            <div class="logo">EDU MEETING</div>
+
+            <button id="button" class="button"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="">Home</a></li>
+                <li><a href="">Meetings</a></li>
+                <li><a href="">Apply Now</a></li>
+                <li><a href="">Pages</a></li>
+                <li><a href="">Courses</a></li>
+                <li><a href="">Contact us</a></li>
+            </ul>
+        </nav>
+        <div class="section-area">
+            <h5>HELLO STUDENTS</h5>
+            <H1>WELCOME TO EDUCATION</H1>
+            <P>
+                This is an edu meeting HTML CSS template provided by <span> TemplateMo website.</span> This
+                </BR> is a Bootstrap v5.1.3 layout. The video background is taken from Pexels website, a
+                </BR> group of young people by <span>Pressmaster.</span> <br>
+
+
+                <button class="button1">JOIN US NOW!</button>
+            </P>
+        </div>
+    </div>
+
+
+    <section class="slider-section">
+
+        <button class="nav prev">😊</button>
+
+        <div class="slider-container">
+            <div class="slider">
+                <div class="card">
+                    <div class="icon-circle">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3>Best Education</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur.
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. <br>
+                        Corporis esse commodi natus dicta.
+                    </p>
+                </div>
+
+
+
+                <div class="card">
+                    <div class="icon-circle">
+                        <i class="fa-chalkboard-user"></i>
+                    </div>
+                    <h3>Best Teachers</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur. <br>
+                        Lorem ipsum dolor, sit amet consectetur adipisicing <br>
+                        elit. A laudantium dolores obcaecati <br>
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon-circle">
+                        <i class="fa-graduation-cap"></i>
+                    </div>
+                    <h3>Best Students</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur.
+                        Lorem ipsum dolor, sit amet consectetur adipisicing <br>
+                        elit. A laudantium dolores obcaecati <br>
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon-circle">
+                        <i class="fa-network-wired"></i>
+                    </div>
+                    <h3>Online Meeting</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur.
+                        Lorem ipsum dolor, sit amet consectetur adipisicing <br>
+                        elit. A laudantium dolores obcaecati <br>
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon-circle">
+                        <i class="fa-chalkboard-user"></i>
+                    </div>
+                    <h3>Best Networking</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur.
+                        Lorem ipsum dolor, sit amet consectetur adipisicing <br>
+                        elit. A laudantium dolores obcaecati <br>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <button class="nav next">😊</button>
+
+    </section>
+    
+</body>
+<script>
+     document.addEventListener('DOMContentLoaded', () => {
+        const button = document.getElementById('button');
+        const navLinks = document.getElementById('nav-links');
+
+        button.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    });
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const slider = document.querySelector('.slider');
+        const cards = document.querySelectorAll('.card');
+        const next = document.querySelector('.next');
+        const prev = document.querySelector('.prev');
+
+        let index = 0;
+
+        function updateSlider() {
+            const cardWidth = cards[0].offsetWidth + 30;
+            slider.style.transform = `translateX(-${index * cardWidth}px)`;
+        }
+
+        next.addEventListener('click', () => {
+            if (index < cards.length - 3) {
+                index++;
+                updateSlider();
+            }
+        });
+
+        prev.addEventListener('click', () => {
+            if (index > 0) {
+                index--;
+                updateSlider();
+            }
+        });
+
+    });
+</script>
+</html>

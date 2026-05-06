@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: gray;
+    }
+ 
+    .slider-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+
+    }
+
+    .slider-container {
+        width: 940px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .slider-track {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+        display: flex;
+        gap: 20px;
+        
+    }
+
+    .card {
+        width: 300px;
+        height: 300px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: #fff;
+        transition: background-color 0.3s;
+        z-index:10;
+    }
+
+    .button:hover {
+        background-color: violet;
+    }
+
+    .button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+
+    #prev {
+        left: -80px;
+
+    }
+
+    #next {
+        right: -60px;
+    }
+</style>
+
+<body>
+    <div class="slider-wrapper">
+        <button id="prev" class="button" disabled>Previous</button>
+        <div class="slider-container">
+            <div class="slider-track">
+                <div class="slide">
+                    <div class="card">Card 1</div>
+                    <div class="card">Card 2</div>
+                    <div class="card">Card 3</div>
+                </div>
+                <div class="slide">
+                    <div class="card">Card 4</div>
+                    <div class="card">Card 5</div>
+                    <div class="card">Card 6</div>
+                </div>
+                <div class="slide">
+                    <div class="card">Card 7</div>
+                    <div class="card">Card 8</div>
+                    <div class="card">Card 9</div>
+                </div>
+            </div>
+        </div>
+        <button id="next" class="button">Next</button>
+    </div>
+
+
+    
+    <script>
+        const sliderTrack = document.querySelector('.slider-track');
+        const prevButton = document.getElementById('prev');
+        const nextButton = document.getElementById('next');
+        const totalSlides = 3;
+        const slideWidth = 940;
+        let currentIndex = 0;
+
+        const updateslider = () => {
+            sliderTrack.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+            prevButton.disabled = currentIndex === 0
+            nextButton.disabled = currentIndex === totalSlides - 1;
+
+        }; 
+
+        prevButton.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateslider();
+            }
+        }); 
+        nextButton.addEventListener('click', () => {
+            if (currentIndex < totalSlides - 1) {
+                currentIndex++;
+                updateslider();
+            }
+        }); 
+    </script>
+
+</body>
+
+</html>
